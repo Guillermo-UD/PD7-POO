@@ -24,13 +24,7 @@ Al abrir Estado de pagos, el panel llama a controlador.consultarReservas() para 
 
 Si todas las reservas de una editorial tienen saldo cero, la fila va a Pagos completos, Si alguna tiene saldo, va a Pagos pendientes. Ambos listados se recalculan al volver al panel.
 
----
 
-## Enlace al video de explicacion
-
-* [Ver demostración del sistema en YouTube](AQUI_VA_TU_ENLACE_DE_YOUTUBE)
-
----
 
 ## Acceso Directo al Código Fuente
 
