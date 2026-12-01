@@ -21,6 +21,7 @@ public final class PanelReservas extends PanelBase {
     private final JTextField campoStand = new JTextField(5);
     private final JTextField campoFecha = new JTextField(LocalDate.now().toString(), 10);
     private final JTextField campoVencimiento = new JTextField(10);
+    private final JTextField campoLimiteLiquidacion = new JTextField(10);
     private final DefaultTableModel modelo = crearModelo("ID", "Editorial", "Stand", "Creada", "Vence",
             "Liquidar antes de", "Total", "Abonado", "Pendiente", "% pagado", "Estado");
     private final JTable tabla = new JTable(modelo);
@@ -29,6 +30,7 @@ public final class PanelReservas extends PanelBase {
         super(controlador);
         JButton botonCrear = new JButton("Crear reserva");
         JButton botonVencimiento = new JButton("Cambiar vencimiento");
+        JButton botonLimiteLiquidacion = new JButton("cambiar fecha de liquidacion");
         JButton botonCancelar = new JButton("Cancelar reserva");
         JButton botonRevisar = new JButton("Revisar fechas");
         JButton botonLimpiar = new JButton("Limpiar");
@@ -36,9 +38,10 @@ public final class PanelReservas extends PanelBase {
         JPanel arriba = new JPanel();
         arriba.setLayout(new BoxLayout(arriba, BoxLayout.Y_AXIS));
         arriba.add(fila(new JLabel("ID reserva:"), campoId, new JLabel("ID editorial:"), campoEditorial,
-                new JLabel("ID stand:"), campoStand, new JLabel("Fecha (AAAA-MM-DD):"), campoFecha,
-                new JLabel("Nuevo vencimiento:"), campoVencimiento));
-        arriba.add(fila(botonCrear, botonVencimiento, botonCancelar, botonRevisar, botonLimpiar));
+                new JLabel("ID stand:"), campoStand, new JLabel("Fecha (AAAA-MM-DD):"), campoFecha));
+        arriba.add(fila(new JLabel("Nuevo vencimiento:"), campoVencimiento, botonVencimiento,
+                new JLabel("Liquidar antes de:"), campoLimiteLiquidacion, botonLimiteLiquidacion));
+        arriba.add(fila(botonCrear, botonCancelar, botonRevisar, botonLimpiar));
         add(arriba, BorderLayout.NORTH);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
 
@@ -49,6 +52,9 @@ public final class PanelReservas extends PanelBase {
         botonVencimiento.addActionListener(e -> ejecutar(() -> controlador.cambiarVencimiento(
                 Entradas.entero(campoId.getText(), "ID reserva"),
                 Entradas.fecha(campoVencimiento.getText(), "Nuevo vencimiento"))));
+        botonLimiteLiquidacion.addActionListener(e -> ejecutar(() -> controlador.cambiarLimiteLiquidacion(
+                Entradas.entero(campoId.getText(), "ID reserva"),
+                Entradas.fecha(campoLimiteLiquidacion.getText(), "Liquidar antes de"))));
         botonCancelar.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(this, "¿Cancelar la reserva " + campoId.getText().strip() + "?",
                     "Confirmar", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
@@ -68,6 +74,7 @@ public final class PanelReservas extends PanelBase {
                 campoEditorial.setText(String.valueOf(r.getEditorial().getId()));
                 campoStand.setText(String.valueOf(r.getStand().getId()));
                 campoVencimiento.setText(r.getVencimiento().toString());
+                campoLimiteLiquidacion.setText(r.getLimiteLiquidacion().toString());
             }
         });
         refrescar();
@@ -78,6 +85,7 @@ public final class PanelReservas extends PanelBase {
         campoEditorial.setText("");
         campoStand.setText("");
         campoVencimiento.setText("");
+        campoLimiteLiquidacion.setText("");
         campoFecha.setText(LocalDate.now().toString());
         tabla.clearSelection();
     }

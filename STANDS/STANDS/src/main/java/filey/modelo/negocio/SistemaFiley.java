@@ -198,6 +198,10 @@ public final class SistemaFiley {
         buscarReserva(idReserva).cambiarVencimiento(nuevoVencimiento);
     }
 
+    public void cambiarLimiteLiquidacion(int idReserva, LocalDate nuevoLimite) {
+        buscarReserva(idReserva).cambiarLimiteLiquidacion(nuevoLimite);
+    }
+
    
     public void cancelarReserva(int idReserva) {
         Reserva reserva = buscarReserva(idReserva);

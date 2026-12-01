@@ -15,6 +15,7 @@ public final class VentanaFiley extends JFrame {
         pestanas.addTab("Stands", new PanelStands(controlador));
         pestanas.addTab("Reservas", new PanelReservas(controlador));
         pestanas.addTab("Pagos", new PanelPagos(controlador));
+        pestanas.addTab("Estado de pagos", new PanelEstadoPagos(controlador));
         pestanas.addChangeListener(e -> ((PanelBase) pestanas.getSelectedComponent()).refrescar());
         add(pestanas);
         setSize(1100, 520);

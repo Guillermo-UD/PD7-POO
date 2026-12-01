@@ -293,6 +293,21 @@ public final class ControladorFiley {
         });
     }
 
+    public String cambiarLimiteLiquidacion(int idReserva, LocalDate nuevoLimite) {
+        return intentar("cambiar el límite de liquidación", () -> {
+            Reserva reserva = sistema.buscarReserva(idReserva);
+            LocalDate anterior = reserva.getLimiteLiquidacion();
+            sistema.cambiarLimiteLiquidacion(idReserva, nuevoLimite);
+            try {
+                repositorio.actualizarLimiteLiquidacion(reserva);
+            } catch (SQLException | RuntimeException e) {
+                sistema.cambiarLimiteLiquidacion(idReserva, anterior);
+                throw e;
+            }
+            return "El nuevo límite de liquidación de la reserva " + idReserva + " es " + nuevoLimite + ".";
+        });
+    }
+
     public String cancelarReserva(int idReserva) {
         return intentar("cancelar la reserva", () -> {
             Reserva reserva = sistema.buscarReserva(idReserva);

@@ -20,7 +20,7 @@ public final class Main {
         Configuracion configuracion = new Configuracion(
                 hoy.plusDays(30),  
                 hoy.plusDays(60),  
-                hoy.plusDays(45),  
+                hoy.plusDays(45),   
                 7,                 
                 3);                
         SistemaFiley sistema = new SistemaFiley(configuracion, new Notificador());

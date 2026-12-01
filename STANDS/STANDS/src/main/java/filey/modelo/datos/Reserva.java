@@ -18,7 +18,7 @@ public final class Reserva {
     private final Stand stand;
     private final LocalDate fechaCreacion;
     private LocalDate vencimiento;
-    private final LocalDate limiteLiquidacion;
+    private LocalDate limiteLiquidacion;
     private final BigDecimal precioTotal;
     private final List<Pago> pagos = new ArrayList<>();
     private boolean vencida;
@@ -135,6 +135,21 @@ public final class Reserva {
             throw new DatosInvalidosException("El vencimiento no puede ser anterior al último pago.");
         }
         this.vencimiento = nuevoVencimiento;
+    }
+
+    public void cambiarLimiteLiquidacion(LocalDate nuevoLimite) {
+        Objects.requireNonNull(nuevoLimite);
+        if (vencida) {
+            throw new OperacionNoPermitidaException("La reserva " + id + " está vencida y no admite cambios.");
+        }
+        if (nuevoLimite.isBefore(vencimiento)) {
+            throw new DatosInvalidosException("El límite de liquidación no puede ser anterior al vencimiento ("
+                    + vencimiento + ").");
+        }
+        if (!pagos.isEmpty() && nuevoLimite.isBefore(pagos.get(pagos.size() - 1).getFecha())) {
+            throw new DatosInvalidosException("El límite de liquidación no puede ser anterior al último pago.");
+        }
+        this.limiteLiquidacion = nuevoLimite;
     }
 
    

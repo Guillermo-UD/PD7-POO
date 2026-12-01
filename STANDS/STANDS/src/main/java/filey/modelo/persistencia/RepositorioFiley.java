@@ -172,8 +172,9 @@ public final class RepositorioFiley {
         Map<Integer, List<Pago>> pagosPorReserva = new LinkedHashMap<>();
         List<ReservaGuardada> lista = new ArrayList<>();
         try (Connection con = ConexionBD.obtener()) {
+            String columnaIdPago = columnaIdPago(con);
             try (PreparedStatement ps = con.prepareStatement(
-                    "SELECT id_reserva, importe, fecha FROM pago ORDER BY id_reserva, fecha, id_pago");
+                    "SELECT id_reserva, importe, fecha FROM pago ORDER BY id_reserva, fecha, " + columnaIdPago);
                  ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     pagosPorReserva.computeIfAbsent(rs.getInt("id_reserva"), k -> new ArrayList<>())
@@ -198,6 +199,12 @@ public final class RepositorioFiley {
         return lista;
     }
 
+
+    private String columnaIdPago(Connection con) throws SQLException {
+        try (ResultSet claves = con.getMetaData().getPrimaryKeys(con.getCatalog(), null, "pago")) {
+            return claves.next() && "id".equalsIgnoreCase(claves.getString("COLUMN_NAME")) ? "id" : "id_pago";
+        }
+    }
 
     public void insertarReserva(Reserva reserva) throws SQLException {
         try {
@@ -226,6 +233,17 @@ public final class RepositorioFiley {
         enTransaccion(con -> {
             try (PreparedStatement ps = con.prepareStatement("UPDATE reserva SET vencimiento = ? WHERE id = ?")) {
                 ps.setObject(1, reserva.getVencimiento());
+                ps.setInt(2, reserva.getId());
+                exigirFilas(ps.executeUpdate(), "La reserva " + reserva.getId());
+            }
+        });
+    }
+
+    public void actualizarLimiteLiquidacion(Reserva reserva) throws SQLException {
+        enTransaccion(con -> {
+            try (PreparedStatement ps = con.prepareStatement(
+                    "UPDATE reserva SET limite_liquidacion = ? WHERE id = ?")) {
+                ps.setObject(1, reserva.getLimiteLiquidacion());
                 ps.setInt(2, reserva.getId());
                 exigirFilas(ps.executeUpdate(), "La reserva " + reserva.getId());
             }
