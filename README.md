@@ -7,7 +7,23 @@ se incluyen tambien los diagramas de entidad-relacion, conexiones DB y diagrama 
 
 ## Novedades de la Versión: Listado de pagos pendientes y completados
 
-Se creo en la vista un panel para la lista usando PanelBase, cada panel tiene su JTabbedPane con dos pestaaas con su propio Jtable
+### explicacion del proceso
+
+Se añadió Estado de pagos, un panel basado en PanelBase con dos pestañas cada pestaña muestra una tabla de solo lectura con una fila por editorial
+
+
+Al iniciar la aplicación, ControladorFiley.cargarDesdeBaseDeDatos() carga las editoriales y los stands 
+
+luego RepositorioFiley.cargarReservas() lee las reservas y sus pagos de MySQL y los vincula mediante id_reserva. 
+
+
+SistemaFiley.cargarReserva(...) reconstruye cada reserva con su editorial, su stand y sus pagos, y la guarda en el mapa reservas.
+
+Al abrir Estado de pagos, el panel llama a controlador.consultarReservas() para obtener las reservas en memoria, ñas agrupa por ID de editorial, suma sus precios y saldos, calcula el importe abonado y cuenta las reservas liquidadas y vencidas. 
+
+
+Si todas las reservas de una editorial tienen saldo cero, la fila va a Pagos completos, Si alguna tiene saldo, va a Pagos pendientes. Ambos listados se recalculan al volver al panel.
+
 ---
 
 ## Enlace al video de explicacion
