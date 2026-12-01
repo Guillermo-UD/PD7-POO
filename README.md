@@ -2,8 +2,6 @@
 
 Sistema integral desarrollado en Java bajo el patrón de arquitectura **Modelo-Vista-Controlador (MVC)** con persistencia de datos en **MySQL**. La aplicación permite administrar el ciclo completo (CRUD) de stands, editoriales y reservaciones para FILEY, incorporando en esta versión un módulo dedicado al control y seguimiento de pagos parciales.
 
-se incluyen tambien los diagramas de entidad-relacion, conexiones DB y diagrama de clases del sistema, todas elaboradas con la herramienta de MERMAID
----
 
 ## Novedades de la Versión: Listado de pagos pendientes y completados
 
