@@ -1,4 +1,4 @@
-# Sistema de Gestión de Stands - FILEY UADY (PD6)
+# Sistema de Gestión de Stands - FILEY UADY (PD7)
 
 Sistema integral desarrollado en Java bajo el patrón de arquitectura **Modelo-Vista-Controlador (MVC)** con persistencia de datos en **MySQL**. La aplicación permite administrar el ciclo completo (CRUD) de stands, editoriales y reservaciones para FILEY, incorporando en esta versión un módulo dedicado al control y seguimiento de pagos parciales.
 
